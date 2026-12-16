@@ -1,0 +1,27 @@
+.MODEL SMALL
+.STACK 100H
+.CODE
+MAIN PROC
+    MOV AH,2
+    MOV DL,'1'
+    INT 21H
+    MOV DL,'0'
+    INT 21H
+    MOV DL,' '
+    INT 21H
+
+    MOV CX,5        ; 8,6,4,2,0
+    MOV BL,8
+E1: MOV DL,BL
+    ADD DL,30H
+    MOV AH,2
+    INT 21H
+    MOV DL,' '
+    INT 21H
+    SUB BL,2
+    LOOP E1
+
+    MOV AH,4CH
+    INT 21H
+MAIN ENDP
+END MAIN

@@ -1,0 +1,43 @@
+.MODEL SMALL
+.STACK 100h
+.DATA
+    msg1 DB 'Enter first number: $'
+    msg2 DB 0Dh,0Ah,'Enter second number: $'
+    msg3 DB 0Dh,0Ah,'Smallest = $'
+.CODE
+MAIN PROC
+    MOV AX,@DATA
+    MOV DS,AX
+
+    LEA DX,msg1
+    MOV AH,9
+    INT 21h
+    MOV AH,1
+    INT 21h
+    MOV BL,AL
+
+    LEA DX,msg2
+    MOV AH,9
+    INT 21h
+    MOV AH,1
+    INT 21h
+    MOV BH,AL
+
+    LEA DX,msg3
+    MOV AH,9
+    INT 21h
+
+    CMP BL,BH
+    JBE PRINT
+
+    MOV BL,BH
+
+PRINT:
+    MOV DL,BL
+    MOV AH,2
+    INT 21h
+
+    MOV AH,4Ch
+    INT 21h
+MAIN ENDP
+END MAIN

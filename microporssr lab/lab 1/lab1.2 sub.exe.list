@@ -1,0 +1,116 @@
+EMU8086 GENERATED LISTING. MACHINE CODE <- SOURCE.
+ 
+lab1.2 sub.exe -- emu8086 assembler version: 4.08  
+ 
+[ 9/12/2026  --  8:31:06 PM ] 
+ 
+===================================================================================================
+[LINE]     LOC: MACHINE CODE                          SOURCE
+===================================================================================================
+ 
+[   1]        :                                       .MODEL SMALL
+[   2]        :                                       .STACK 100H
+[   3]        :                                       
+[   4]        :                                       .DATA
+[   5]    0100: 45 6E 74 65 72 20 66 69 72 73 74 20   MSG1 DB 'Enter first number: $'
+                6E 75 6D 62 65 72 3A 20 24          
+[   6]    0115: 0D 0A 45 6E 74 65 72 20 73 65 63 6F   MSG2 DB 0DH, 0AH, 'Enter second number: $'
+                6E 64 20 6E 75 6D 62 65 72 3A 20 24 
+                                                    
+[   7]    012D: 0D 0A 53 75 62 74 72 61 63 74 69 6F   MSG3 DB 0DH, 0AH, 'Subtraction is: $'
+                6E 20 69 73 3A 20 24                
+[   8]        :                                       
+[   9]        :                                       .CODE
+[  10]    0140:                                       MAIN PROC
+[  11]        :                                       
+[  12]    0140: B8 10 00                              MOV AX, @DATA
+[  13]    0143: 8E D8                                 MOV DS, AX
+[  14]        :                                       
+[  15]        :                                       
+[  16]    0145: BA 00 00                              LEA DX, MSG1
+[  17]    0148: B4 09                                 MOV AH, 09H
+[  18]    014A: CD 21                                 INT 21H
+[  19]        :                                       
+[  20]        :                                       
+[  21]    014C: B4 01                                 MOV AH, 01H
+[  22]    014E: CD 21                                 INT 21H
+[  23]    0150: 2C 30                                 SUB AL, '0'
+[  24]    0152: 8A D8                                 MOV BL, AL
+[  25]        :                                       
+[  26]        :                                       
+[  27]    0154: BA 15 00                              LEA DX, MSG2
+[  28]    0157: B4 09                                 MOV AH, 09H
+[  29]    0159: CD 21                                 INT 21H
+[  30]        :                                       
+[  31]        :                                       
+[  32]    015B: B4 01                                 MOV AH, 01H
+[  33]    015D: CD 21                                 INT 21H
+[  34]    015F: 2C 30                                 SUB AL, '0'
+[  35]        :                                       
+[  36]        :                                       
+[  37]    0161: 2A D8                                 SUB BL, AL
+[  38]        :                                       
+[  39]        :                                       
+[  40]    0163: BA 2D 00                              LEA DX, MSG3
+[  41]    0166: B4 09                                 MOV AH, 09H
+[  42]    0168: CD 21                                 INT 21H
+[  43]        :                                       
+[  44]        :                                       
+[  45]    016A: 80 C3 30                              ADD BL, '0'
+[  46]        :                                       
+[  47]    016D: 8A D3                                 MOV DL, BL
+[  48]    016F: B4 02                                 MOV AH, 02H
+[  49]    0171: CD 21                                 INT 21H
+[  50]        :                                       
+[  51]        :                                       
+[  52]    0173: B4 4C                                 MOV AH, 4CH
+[  53]    0175: CD 21                                 INT 21H
+[  54]        :                                       
+[  55]        :                                       MAIN ENDP
+[  56]        :                                       END MAIN
+[  57]        :                                       
+ 
+===================================================================================================
+ 
+EXE HEADER - bytes from 0000 to 01FF inclusive.
+
+0000: 4D      -   exe signature (M)
+0001: 5A      -   exe signature (Z)
+0002: 77      -   bytes on last page (l.byte)
+0003: 01      -   bytes on last page (h.byte)
+0004: 02      -   512 byte pages in file (l.byte)
+0005: 00      -   512 byte pages in file (h.byte)
+0006: 01      -   relocations (l.byte)
+0007: 00      -   relocations (h.byte)
+0008: 20      -   paragraphs in header (l.byte)
+0009: 00      -   paragraphs in header (h.byte)
+000A: 00      -   minimum memory (l.byte)
+000B: 00      -   minimum memory (h.byte)
+000C: FF      -   maximum memory (l.byte)
+000D: FF      -   maximum memory (h.byte)
+000E: 00      -   SS - stack segment (l.byte)
+000F: 00      -   SS - stack segment (h.byte)
+0010: 00      -   SP - stack pointer (l.byte)
+0011: 01      -   SP - stack pointer (h.byte)
+0012: E8      -   check sum (l.byte)
+0013: 84      -   check sum (h.byte)
+0014: 00      -   IP - instruction pointer (l.byte)
+0015: 00      -   IP - instruction pointer (h.byte)
+0016: 14      -   CS - code segment (l.byte)
+0017: 00      -   CS - code segment (h.byte)
+0018: 1E      -   relocation table adress (l.byte)
+0019: 00      -   relocation table adress (h.byte)
+001A: 00      -   overlay number (l.byte)
+001B: 00      -   overlay number (h.byte)
+001C: 01      -   signature (l.byte)
+001D: 00      -   signature (h.byte)
+001E: 01      -   relocation table - offset inside segment (l.byte)
+001F: 00      -   relocation table - offset inside segment (h.byte)
+0020: 14      -   relocation table - segment anchor (l.byte)
+0021: 00      -   relocation table - segment anchor (h.byte)
+0022 to 01FF  -   reserved relocation area  (00) 
+
+
+
+
+===================================================================================================

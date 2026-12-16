@@ -1,0 +1,53 @@
+.model small
+.stack 100h
+.data
+    m1 db 'Enter first number: $'
+    m2 db 0dh,0ah,'Enter second number: $'
+    m3 db 0dh,0ah,'Enter third number: $'
+    m4 db 0dh,0ah,'Smallest: $'
+.code
+main proc
+    mov ax,@data
+    mov ds,ax
+
+    lea dx,m1
+    mov ah,9
+    int 21h
+    mov ah,1
+    int 21h
+    mov bl,al
+
+    lea dx,m2
+    mov ah,9
+    int 21h
+    mov ah,1
+    int 21h
+    mov bh,al
+
+    lea dx,m3
+    mov ah,9
+    int 21h
+    mov ah,1
+    int 21h
+    mov cl,al
+
+    lea dx,m4
+    mov ah,9
+    int 21h
+
+    mov dl,bl
+    cmp dl,bh
+    jle s1
+    mov dl,bh
+s1:
+    cmp dl,cl
+    jle s2
+    mov dl,cl
+s2:
+    mov ah,2
+    int 21h
+
+    mov ah,4ch
+    int 21h
+main endp
+end main

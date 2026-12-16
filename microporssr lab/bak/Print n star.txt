@@ -1,0 +1,30 @@
+.MODEL SMALL
+.STACK 100H
+.CODE
+
+MAIN PROC
+
+    MOV AH, 1
+    INT 21H
+
+    SUB AL, 30H
+    MOV CL, AL
+    MOV CH, 0
+
+    MOV AH, 2
+    MOV DL, 0DH
+    INT 21H
+    MOV DL, 0AH
+    INT 21H
+
+    MOV DL, '*'
+
+PRINT_STAR:
+    INT 21H
+    LOOP PRINT_STAR
+
+    MOV AH, 4CH
+    INT 21H
+
+MAIN ENDP
+END MAIN
